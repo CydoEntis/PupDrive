@@ -1,0 +1,17 @@
+{
+  "name": "pupdrive",
+  "private": true,
+  "scripts": {
+    "setup": "npm install --prefix frontend/app && dotnet restore backend/PupDrive.Api",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "npm run dev --prefix frontend/app",
+    "dev:backend": "dotnet run --project backend/PupDrive.Api",
+    "build:frontend": "npm run build --prefix frontend/app",
+    "build:backend": "dotnet build backend/PupDrive.Api",
+    "db:migrate": "dotnet ef database update --project backend/PupDrive.Api",
+    "db:migration": "dotnet ef migrations add --project backend/PupDrive.Api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

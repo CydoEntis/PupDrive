@@ -1,0 +1,29 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
+.vs/
+.vscode/
+*.suo
+*.user
+*.swp
+*.swo
+*~
+
+# Secrets - never commit these
+*.secrets.json
+
+# Node
+node_modules/
+
+# Claude Code
+.claude/
+
+# Markdown docs (except README.md)
+*.md
+!README.md
+
+# Misc artifacts
+nul
