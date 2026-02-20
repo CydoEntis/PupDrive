@@ -1,0 +1,34 @@
+# PupDrive Frontend Conventions
+
+## Architecture: Vertical Slice / Feature-Based
+
+All domain logic lives in `src/features/<feature>/`. Each feature folder contains:
+
+- `components/` — UI components specific to this feature
+- `hooks/` — Custom hooks with business logic
+- `schemas.ts` — Zod validation schemas (form + search params)
+- `types.ts` — TypeScript interfaces and types
+- `services.ts` — API client wrapper functions
+- `queries.ts` — TanStack Query hooks (data fetching + mutations)
+
+## Rules
+
+1. **Route files must be thin.** Only define route config, import feature components, and render JSX. No business logic in routes.
+2. **All Zod schemas go in `schemas.ts`** — never define `z.object()` inline in route files.
+3. **Business logic goes in hooks** — extract logic beyond simple prop wiring to `hooks/`.
+4. **Never use `confirm()` or `alert()`** — use the shadcn AlertDialog component.
+5. **Types go in `types.ts`** — not inline in components or routes.
+6. **Use `@/` path alias** — e.g. `@/features/auth/schemas`, not relative paths.
+
+## Tech Stack
+
+- React 19, TypeScript, TanStack Router (file-based), TanStack Query, Zustand
+- React Hook Form + Zod for forms
+- shadcn/ui + Tailwind CSS v4 for styling
+- Axios for API calls (with automatic token refresh)
+
+## Adding shadcn/ui Components
+
+```bash
+pnpm dlx shadcn@latest add <component-name>
+```
